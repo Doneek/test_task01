@@ -1,0 +1,58 @@
+Создать пользователя
+
+curl --location 'http://localhost:8080/api/user/create' \
+--header 'Content-Type: application/json' \
+--data '{
+    "username": "doniyor",
+    "firstName": "Doniyor",
+    "lastName": "Najmiddinov",
+    "middleName": "R",
+    "phone": "+998909617733",
+    "pinfl": "1234567890",
+    "balance": 100000
+  }'
+
+
+Обновить пользователя
+
+curl --location --request PUT 'http://localhost:8080/api/user/update/{userId}' \
+--header 'Content-Type: application/json' \
+--data '{
+  "firstName": "Ivan",
+  "lastName": "Petrov",
+  "phone": "+998901234567"
+}'
+
+
+Получить пользователя по ID
+curl --location 'http://localhost:8080/api/user/{userId}'
+
+
+Получить список пользователей
+curl --location 'http://localhost:8080/api/user/list'
+
+
+Создать транзакцию
+curl --location 'http://localhost:8080/api/transaction/create' \
+--header 'Content-Type: application/json' \
+--data '{
+    "username": "doniyor",
+    "type": "CREDIT",
+    "amount": 500,
+    "details": "Popolnenie scheta"
+  }'
+
+Получить все транзакции
+curl --location 'http://localhost:8080/api/transaction/list'
+
+Получить транзакции по пользователю
+curl --location 'http://localhost:8080/api/transaction/list' \
+--header 'Content-Type: application/json' \
+--data '{
+  "userId": "ebe79a36-3fe8-4790-988e-7933ae6d8c4c"
+}'
+
+Получить транзакции по интервалу дат
+curl --location 'http://localhost:8080/api/transaction/list?from=2025-01-01T00:00:00&to=2025-12-31T23:59:59'
+
+
